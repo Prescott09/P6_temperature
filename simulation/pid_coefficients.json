@@ -1,0 +1,12 @@
+{
+  "Kp": 2.0,
+  "Ki": 0.05,
+  "Kd": 15.0,
+  "T_min": 20.0,
+  "T_max": 80.0,
+  "dt": 1.0,
+  "sigma_simule": 0.0879,
+  "T_moy_simule": 49.97,
+  "overshoot": 3.18,
+  "valide": true
+}

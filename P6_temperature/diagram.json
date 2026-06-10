@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Equipe P6 ECE Paris",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-mega",
+      "id": "mega",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -150,
+      "left": 300,
+      "attrs": { "pins": "i2c", "address": "0x27" }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds18b20",
+      "top": 200,
+      "left": 400,
+      "attrs": { "temperature": "20" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 200,
+      "left": 350,
+      "attrs": { "value": "4700" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 300,
+      "left": 400,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ssr",
+      "top": 150,
+      "left": 550,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 200,
+      "left": 550,
+      "attrs": { "color": "orange" }
+    }
+  ],
+  "connections": [
+    ["mega:20", "lcd:SDA", "green", []],
+    ["mega:21", "lcd:SCL", "green", []],
+    ["mega:5V", "lcd:VCC", "red", []],
+    ["mega:GND.1", "lcd:GND", "black", []],
+    ["mega:2", "r1:1", "yellow", []],
+    ["r1:2", "ds18b20:DQ", "yellow", []],
+    ["mega:5V", "ds18b20:VCC", "red", []],
+    ["mega:GND.1", "ds18b20:GND", "black", []],
+    ["mega:A0", "pot1:SIG", "purple", []],
+    ["mega:5V", "pot1:VCC", "red", []],
+    ["mega:GND.1", "pot1:GND", "black", []],
+    ["mega:9", "led_ssr:A", "orange", []],
+    ["mega:GND.1", "led_ssr:K", "black", []],
+    ["mega:8", "led_alarm:A", "red", []],
+    ["mega:GND.1", "led_alarm:K", "black", []]
+  ],
+  "dependencies": {}
+}
